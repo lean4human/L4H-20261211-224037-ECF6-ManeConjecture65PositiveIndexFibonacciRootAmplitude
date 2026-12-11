@@ -24,6 +24,30 @@
           "value": "该猜想给出每个偶数阶在正下标趋于无穷时，非零复根模的阶数次幂最大值的上极限，并将这一上极限与一个实数方程联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two is included. The source zero seeds include the index zero, and any omitted negative index lies in that interval. The amplitude is zero for a polynomial without nonzero roots and for the zero polynomial. The equation is asserted in the strict domain above one.",
+        "correspondence": {
+          "conclusion": "The limit superior equals a real solution strictly greater than one, and every real solution in that domain is the same. The frozen target requires the equation and both tail conditions for this same real value.",
+          "correspondence": "The recurrence determines the sequence by recursion. Taking the real supremum of zero and the finitely many nonzero root powers realizes the source maximum and empty-root convention. The two tail conditions give precisely a finite limit superior.",
+          "definitions": "The initial values and recurrence come from Equation One dot Two. Equation Five dot One identifies the nonzero roots via the reduced polynomial, and the paragraph on page nineteen defines the amplitude and its zero cases.",
+          "hypotheses": "For each natural order at least two, the order is even and the complex polynomial sequence has the given seed values and forward recurrence. For each step, the negative indices omitted in Lean lie in the source zero seed interval.",
+          "reviewer": "site-review-JDrOkDh0ymPkIc-gLlTAkb8e8wGvhB20ElLkz8PIMZQ",
+          "scope": "The target covers the full even-order positive-index conjecture as Mane states it on page twenty. The classical order-two result and the table of computed values have the narrower scopes indicated there.",
+          "source_statement": "Mane’s arXiv version four, printed page twenty, labels the assertion Conjecture Six dot Five and gives the equation there. The indices in that limit superior increase through the positive integers with the even order held fixed."
+        },
+        "dependencies": "The mathematical source is Mane’s recurrence, factorization and amplitude definition. The target uses Mathlib for polynomials, complex norms, and real suprema. The classical order-two result informs attribution and is not a hypothesis.",
+        "domains": "The order and the forward index are natural numbers in Lean. The polynomial coefficients, root arguments, and evaluations are complex. The modulus powers, error tolerance, and comparison value are real.",
+        "evidence": {
+          "audit_sha256": "f5b3f10ac6f9b9003f51c4b8431eb0a00081f849dac3988d7e1807478811c08c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f9cea5b6086ac6bcc7f98dde6e215b88f7764e05bdbbcfe010e1606b0a2dda4"
+        },
+        "nonvacuity": "The seed values and finite sums recursively construct a unique forward sequence for every permitted order. The amplitude set always contains zero and is finite, because a nonzero polynomial has finitely many complex roots. The equation has a positive right side and its left side ranges continuously and strictly decreasingly from positive infinity to zero on the specified domain.",
+        "preparer": "site-publication-c392e25fd11aa295fcace2dda1301fb5705663ad",
+        "reviewer": "site-review-JDrOkDh0ymPkIc-gLlTAkb8e8wGvhB20ElLkz8PIMZQ",
+        "source_sha256": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915",
+        "target_digest": "54ba0c12b0ee19e4ad1869047ef18152c544970c3360986daa403aa1acaf5ca6"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "c392e25fd11aa295fcace2dda1301fb5705663ad",
         "sha256": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54ba0c12b0ee19e4ad1869047ef18152c544970c3360986daa403aa1acaf5ca6"
     }
   }

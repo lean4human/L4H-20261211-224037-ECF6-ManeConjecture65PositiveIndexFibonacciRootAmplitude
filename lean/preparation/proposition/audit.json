@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order two is admitted and orders zero and one are outside the specified lower bound. The source does not supply an odd-order formula.",
+      "clause": "even-order",
+      "conclusion": "The same limit-superior and equation assertion is required at every even order admitted by those assumptions.",
+      "definitions": "The natural order is the recurrence length and the exponent used in the root-amplitude definition.",
+      "dependencies": "The allowed orders are stated in Conjecture Six dot Five on printed page twenty.",
+      "hypotheses": "The lower bound and evenness are separate assumptions at the start of the frozen target, matching the first phrase of the conjecture.",
+      "nonvacuity": "Order two meets the assumptions, as does every positive even order thereafter. The quantifier is independent of the index.",
+      "quantifiers": "The universal order quantifier ranges over every even integer at least two, and each such integer has a unique natural representative.",
+      "scope_and_credit": "The full even-order quantifier is due to Mane. The cited classical result covers order two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the zero seed interval is the singleton at zero. For higher orders, the extra seed indices are negative.",
+      "clause": "initial-values",
+      "conclusion": "The specified restriction agrees with the source seeds throughout the part of the indexing domain that is represented directly.",
+      "definitions": "The Lean equalities are equalities of complex polynomials, so the two represented seeds are the constant zero and unit polynomials.",
+      "dependencies": "Equation One dot Two and the initial-value sentence immediately following it on printed page two fix these seeds.",
+      "hypotheses": "Lean imposes the zero and unit seeds on the quantified forward sequence. The remaining source zero seeds have negative index and yield omitted zero terms.",
+      "nonvacuity": "The two assigned seeds occur at distinct indices and can always be extended by the forward recurrence.",
+      "quantifiers": "The source gives a unit seed at index one and gives zero at every integer index from two minus the order through zero.",
+      "scope_and_credit": "Mane follows the generalized Fibonacci polynomial recurrence credited on page two to Hoggatt and Bicknell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of a lag equal to the index keeps the term at index zero. At a lag equal to the order, the monomial factor has exponent zero.",
+      "clause": "forward-recurrence",
+      "conclusion": "The Lean sum is the exact complex polynomial form of the recurrence after the zero summands at negative seed indices are deleted.",
+      "definitions": "Adding one to the Lean summation variable gives the lag of the source term and reproduces the exponent as the order minus that lag.",
+      "dependencies": "This correspondence uses the initial values on printed page two and the lag pattern in Equation One dot Two.",
+      "hypotheses": "Every retained lag is at most the order and the index. Any omitted lag greater than the index gives a source index between two minus the order and negative one.",
+      "nonvacuity": "Every term refers to an earlier index, so the two seeds and these finite sums recursively construct one and only one sequence.",
+      "quantifiers": "At every natural index at least two, the summation variable in Lean runs from zero through one less than the smaller of the order and the index.",
+      "scope_and_credit": "The positive-index restriction is exactly the one used by Mane in Conjecture Six dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set is the singleton zero when the polynomial is zero or has no nonzero roots. The positive-index seeds and first step also respect that convention.",
+      "clause": "root-amplitude",
+      "conclusion": "The supremum of this finite nonempty set gives the maximum prescribed on printed page nineteen, including the convention for the empty set of root powers.",
+      "definitions": "The complex norm is the root modulus. The power is the fixed order, and the factorization on printed page sixteen identifies the same nonzero roots.",
+      "dependencies": "The matching definitions are Equation Five dot One on printed page sixteen and the amplitude paragraph on printed page nineteen.",
+      "hypotheses": "A root witness requires the polynomial to be nonzero, its complex argument to be nonzero, and its evaluation to vanish.",
+      "nonvacuity": "The zero value is in the set in every case. For any nonzero polynomial, the complex root set and its image under the norm power are finite.",
+      "quantifiers": "At each forward index, the set collects real values witnessed by a nonzero complex root of that indexed polynomial, together with zero.",
+      "scope_and_credit": "Mane defines the amplitude using the reduced polynomial. Evaluating the full polynomial at a nonzero argument gives the same criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value one is excluded from the equation domain, so its denominator is positive there. At order two the witness recorded by Mane is four.",
+      "clause": "unique-real-solution",
+      "conclusion": "Existence and uniqueness are required with the same witness used by both tail inequalities.",
+      "definitions": "The quotient on the left has numerator the witness and denominator its difference from one to the order plus one. The right uses the order to its own power over the order plus one to that same incremented power.",
+      "dependencies": "The formula, its domain, and its uniqueness statement are from Conjecture Six dot Five and Equation Six dot Five.",
+      "hypotheses": "The equation is evaluated for the same fixed even order and both candidate solutions are restricted to the real interval strictly above one.",
+      "nonvacuity": "The left side decreases continuously from positive infinity to zero on this domain, while the right side is strictly positive.",
+      "quantifiers": "Lean requires one real witness above one and identifies every real solution above one with that witness.",
+      "scope_and_credit": "Mane supplies this equation for the positive-index even-order limit superior and records the special value at order two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tail can start at the first positive index and the second condition also quantifies over every later tail.",
+      "clause": "positive-index-limsup",
+      "conclusion": "The first condition bounds the limit superior from above and the second bounds it from below. Requiring both for every positive tolerance gives equality with the real witness.",
+      "definitions": "Shifting a natural index by one enumerates the positive integers in order. The same real witness is used in the upper and lower tolerance levels.",
+      "dependencies": "The sequence is defined by the recurrence and the source amplitude convention. These are the real-valued tail conditions for the limit superior stated on printed page twenty.",
+      "hypotheses": "The tail conditions use the amplitude of the uniquely specified recurrence at a fixed order meeting the evenness and lower-bound assumptions.",
+      "nonvacuity": "The positive-index sequence has arbitrarily late indices. The lower-tail condition requires actual terms near the proposed value from below.",
+      "quantifiers": "For every positive real tolerance, some tail is entirely below the upper tolerance level, and every tail contains a term above the lower tolerance level.",
+      "scope_and_credit": "This is the positive-index limit-superior assertion printed as Mane’s Conjecture Six dot Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f9cea5b6086ac6bcc7f98dde6e215b88f7764e05bdbbcfe010e1606b0a2dda4",
+  "repository": "lean4human/L4H-20261211-224037-ECF6-ManeConjecture65PositiveIndexFibonacciRootAmplitude",
+  "reviewer_operation": "site-review-JDrOkDh0ymPkIc-gLlTAkb8e8wGvhB20ElLkz8PIMZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors account for the even-order quantifier, both seed assignments, the forward recurrence, the definition of root amplitude with its zero conventions, the equation with its real domain and uniqueness, and the equality of its solution with the limit superior along positive indices. The source is the numbered conjecture on printed page twenty, with definitions on pages two, sixteen and nineteen. The classical order-two result and the neighbouring negative-index assertions have their own scopes.",
+  "source_digest": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915",
+  "target_id": "proposition"
+}

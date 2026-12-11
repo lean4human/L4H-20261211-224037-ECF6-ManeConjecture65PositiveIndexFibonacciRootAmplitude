@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even integer $k\\ge 2$",
+      "id": "even-order",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k → Even k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order-$k$ generalized Fibonacci polynomials have initial values $F_{1,k}(x)=1$ and $F_{m,k}(x)=0$ for integers $2-k\\le m\\le 0$.",
+      "id": "initial-values",
+      "lean_fragment": "    ∀ F : ℕ → Polynomial ℂ,\n      F 0 = 0 →\n      F 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the positive indices, use the recurrence\n$$\nF_{n,k}(x)=\\sum_{j=1}^{k} x^{k-j} F_{n-j,k}(x) \\qquad (n\\ge 2).\n$$",
+      "id": "forward-recurrence",
+      "lean_fragment": "      (∀ n : ℕ, 2 ≤ n →\n        F n = Finset.sum (Finset.range (min k n)) (fun j =>\n          (Polynomial.X : Polynomial ℂ) ^ (k - (j + 1)) * F (n - (j + 1)))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $\\zeta_{n,k}$ be the maximum of $\\lvert x\\rvert^k$ over all nonzero complex roots $x$ of $F_{n,k}$. Set $\\zeta_{n,k}=0$ when there are no nonzero roots, with the same convention for an identically zero polynomial.",
+      "id": "root-amplitude",
+      "lean_fragment": "      let amplitude : ℕ → ℝ := fun n =>\n        sSup {r : ℝ | r = 0 ∨\n          ((F n) ≠ 0 ∧ ∃ x : ℂ, x ≠ 0 ∧ (F n).eval x = 0 ∧ r = ‖x‖ ^ k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the unique real solution $z>1$ of the equation\n$$\n\\frac{z}{(z-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+      "id": "unique-real-solution",
+      "lean_fragment": "      let equation : ℝ → Prop := fun z =>\n        z / (z - 1) ^ (k + 1) = (k : ℝ) ^ k / ((k : ℝ) + 1) ^ (k + 1)\n      ∃ z : ℝ, 1 < z ∧ equation z ∧\n        (∀ w : ℝ, 1 < w → equation w → w = z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the limit superior $\\limsup_{n\\to\\infty}\\zeta_{n,k}$, taken over positive integer indices, equals the unique real solution",
+      "id": "positive-index-limsup",
+      "lean_fragment": "        ∀ ε : ℝ, 0 < ε →\n          (∃ N : ℕ, ∀ n : ℕ, N ≤ n → amplitude (n + 1) < z + ε) ∧\n          (∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ z - ε < amplitude (n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c392e25fd11aa295fcace2dda1301fb5705663ad",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture identifies the limit superior, along positive indices at each fixed even order, with the unique real solution greater than one of the stated equation.",
+      "credit": "S. R. Mane posed the general even-order conjecture. V. E. Hoggatt, Jr. and M. Bicknell determined the roots of the classical Fibonacci polynomials, yielding the order-two case with limit superior four.",
+      "motivation": "The largest modulus among the nonzero complex roots can change with the index. Mane asks for its long-term upper limit after the modulus is raised to the power given by the even order of the recurrence.",
+      "statement": "For every even integer $k\\ge 2$, the limit superior $\\limsup_{n\\to\\infty}\\zeta_{n,k}$, taken over positive integer indices, equals the unique real solution $z>1$ of the equation\n$$\n\\frac{z}{(z-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+      "title": "Mane’s Conjecture 6.5 on the limit superior of positive-index Fibonacci root amplitudes"
+    },
+    "zh": {
+      "contribution": "该猜想把每个固定偶数阶的正下标根幅上极限刻画为所列方程中严格大于一的唯一实数解。",
+      "credit": "S. R. Mane 提出一般偶数阶情形的猜想。V. E. Hoggatt, Jr. 和 M. Bicknell 确定了经典斐波那契多项式的根，由此得到二阶情形的上极限为四。",
+      "motivation": "非零复根的最大模可随多项式下标变化。Mane 考察固定偶数阶时，最大模的阶数次幂沿正下标趋于无穷的上极限。",
+      "statement": "对每个偶整数 $k\\ge 2$，沿正整数下标取上极限 $\\limsup_{n\\to\\infty}\\zeta_{n,k}$，其值等于下列方程在 $z>1$ 中的唯一实数解。\n$$\n\\frac{z}{(z-1)^{k+1}}=\\frac{k^k}{(k+1)^{k+1}}.\n$$",
+      "title": "Mane 关于正下标广义斐波那契多项式根幅上极限的猜想 6.5"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224037-ECF6-ManeConjecture65PositiveIndexFibonacciRootAmplitude",
+  "review_scope": {
+    "boundary_cases": "Order two is included. The source zero seeds include the index zero, and any omitted negative index lies in that interval. The amplitude is zero for a polynomial without nonzero roots and for the zero polynomial. The equation is asserted in the strict domain above one.",
+    "correspondence": {
+      "conclusion": "The limit superior equals a real solution strictly greater than one, and every real solution in that domain is the same. The frozen target requires the equation and both tail conditions for this same real value.",
+      "correspondence": "The recurrence determines the sequence by recursion. Taking the real supremum of zero and the finitely many nonzero root powers realizes the source maximum and empty-root convention. The two tail conditions give precisely a finite limit superior.",
+      "definitions": "The initial values and recurrence come from Equation One dot Two. Equation Five dot One identifies the nonzero roots via the reduced polynomial, and the paragraph on page nineteen defines the amplitude and its zero cases.",
+      "hypotheses": "For each natural order at least two, the order is even and the complex polynomial sequence has the given seed values and forward recurrence. For each step, the negative indices omitted in Lean lie in the source zero seed interval.",
+      "reviewer": "site-review-JDrOkDh0ymPkIc-gLlTAkb8e8wGvhB20ElLkz8PIMZQ",
+      "scope": "The target covers the full even-order positive-index conjecture as Mane states it on page twenty. The classical order-two result and the table of computed values have the narrower scopes indicated there.",
+      "source_statement": "Mane’s arXiv version four, printed page twenty, labels the assertion Conjecture Six dot Five and gives the equation there. The indices in that limit superior increase through the positive integers with the even order held fixed."
+    },
+    "dependencies": "The mathematical source is Mane’s recurrence, factorization and amplitude definition. The target uses Mathlib for polynomials, complex norms, and real suprema. The classical order-two result informs attribution and is not a hypothesis.",
+    "domains": "The order and the forward index are natural numbers in Lean. The polynomial coefficients, root arguments, and evaluations are complex. The modulus powers, error tolerance, and comparison value are real.",
+    "nonvacuity": "The seed values and finite sums recursively construct a unique forward sequence for every permitted order. The amplitude set always contains zero and is finite, because a nonzero polynomial has finitely many complex roots. The equation has a positive right side and its left side ranges continuously and strictly decreasingly from positive infinity to zero on the specified domain.",
+    "preparer": "site-publication-c392e25fd11aa295fcace2dda1301fb5705663ad",
+    "reviewer": "site-review-JDrOkDh0ymPkIc-gLlTAkb8e8wGvhB20ElLkz8PIMZQ",
+    "source_sha256": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915",
+    "target_digest": "54ba0c12b0ee19e4ad1869047ef18152c544970c3360986daa403aa1acaf5ca6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "Section Six, Conjecture Six dot Five and Equation Six dot Five, printed page twenty. The root amplitude is defined on printed page nineteen.",
+    "path": "README.md",
+    "prior_credit": "S. R. Mane proposed the general even order formula. Mane credits V. E. Hoggatt, Jr. and M. Bicknell with the classical Fibonacci polynomial root formula, which gives the order two case. See Remark Six dot One on printed page eighteen and the discussion of Conjecture Six dot Five on printed page twenty.",
+    "revision": "c392e25fd11aa295fcace2dda1301fb5705663ad",
+    "sha256": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915"
+  },
+  "source_digest": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915",
+  "sources": {
+    "README.md": {
+      "sha256": "2bc5e6ee4b94574bea6569d31a8102844676ea06060576fa2d1898b482adb915"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → Even k →\n    ∀ F : ℕ → Polynomial ℂ,\n      F 0 = 0 →\n      F 1 = 1 →\n      (∀ n : ℕ, 2 ≤ n →\n        F n = Finset.sum (Finset.range (min k n)) (fun j =>\n          (Polynomial.X : Polynomial ℂ) ^ (k - (j + 1)) * F (n - (j + 1)))) →\n      let amplitude : ℕ → ℝ := fun n =>\n        sSup {r : ℝ | r = 0 ∨\n          ((F n) ≠ 0 ∧ ∃ x : ℂ, x ≠ 0 ∧ (F n).eval x = 0 ∧ r = ‖x‖ ^ k)}\n      let equation : ℝ → Prop := fun z =>\n        z / (z - 1) ^ (k + 1) = (k : ℝ) ^ k / ((k : ℝ) + 1) ^ (k + 1)\n      ∃ z : ℝ, 1 < z ∧ equation z ∧\n        (∀ w : ℝ, 1 < w → equation w → w = z) ∧\n        ∀ ε : ℝ, 0 < ε →\n          (∃ N : ℕ, ∀ n : ℕ, N ≤ n → amplitude (n + 1) < z + ε) ∧\n          (∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ z - ε < amplitude (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "54ba0c12b0ee19e4ad1869047ef18152c544970c3360986daa403aa1acaf5ca6"
+  },
+  "target_id": "proposition"
+}
